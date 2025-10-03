@@ -1,0 +1,92 @@
+# pygame template
+
+import pygame
+
+
+pygame.init()
+
+WIDTH = 640
+HEIGHT = 480
+SIZE = (WIDTH, HEIGHT)
+
+screen = pygame.display.set_mode(SIZE)
+clock = pygame.time.Clock()
+
+# ---------------------------
+# Initialize global variables
+
+circle_x = 200
+circle_y = 200
+
+# ---------------------------
+counter = -114 
+
+running = True
+while running:
+    counter += 1
+    # EVENT HANDLING
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # GAME STATE UPDATES
+    # All game math and comparisons happen here
+
+    # DRAWING
+    screen.fill((108, 186, 140))  # always the first drawing command
+
+    #river
+    pygame.draw.polygon(screen, (136, 221, 201), [(0,320),(0,480),(200,480),(640,200),(640,0),(480,0)])
+
+    #lilypads
+    pygame.draw.ellipse(screen, (101, 151, 100), (340,240,50,40))
+    pygame.draw.polygon(screen, (136, 221, 201), [(365,260),(350,190),(390,210)])
+
+    pygame.draw.ellipse(screen, (80, 135, 101), (370,270,45,35))
+    pygame.draw.ellipse(screen, (101, 151, 100), (540, 80, 50, 40))  
+    pygame.draw.polygon(screen, (136, 221, 201), [(565, 90), (590, 130), (540, 130)])    
+
+    pygame.draw.ellipse(screen, (101, 151, 100), (50, 340, 60, 50))  
+    pygame.draw.ellipse(screen, (101, 151, 100), (80, 400, 50, 40))  
+    pygame.draw.polygon(screen, (136, 221, 201), [(95, 410), (85, 400), (95, 390)])  
+
+    #background
+    pygame.draw.circle(screen, (101, 151, 100), (0, 0), 70)
+    pygame.draw.circle(screen, (101, 151, 100), (30, 100), 60)
+    pygame.draw.circle(screen, (101, 151, 100), (100, 30), 60)
+
+    pygame.draw.circle(screen, (101, 151, 100), (480, 450), 70)
+    pygame.draw.circle(screen, (101, 151, 100), (620, 450), 85)
+
+    X_shift = 3
+    Y_shift = 2
+
+    if counter > 177:
+        counter = -114
+
+    #paper boat
+    pygame.draw.polygon(screen, (223, 218, 172), [(530-X_shift*counter,160+Y_shift*counter),(530-X_shift*counter,200+Y_shift*counter),(470-X_shift*counter,240+Y_shift*counter),(430-X_shift*counter,227+Y_shift*counter)])
+    pygame.draw.polygon(screen, (217, 211, 155), [(452-X_shift*counter,212+Y_shift*counter),(512-X_shift*counter,172+Y_shift*counter),(462-X_shift*counter,162+Y_shift*counter)])
+
+    center_x = 200
+    center_y = 100
+
+    #lantern
+    pygame.draw.ellipse(screen, (223, 175, 126-50*(counter/231)), (center_x - 75,center_y - 60,150,120))
+    pygame.draw.ellipse(screen, (218, 141, 107-50*(counter/231)), (center_x -25,center_y - 20,50,40))
+    pygame.draw.arc(screen, (222, 117, 86), (center_x - 75, center_y - 60, 150, 120), 20,160, 3)
+    pygame.draw.arc(screen, (222, 117, 86), (center_x - 75 + 15, center_y - 60, 150 - (2 * 15), 120), 20, 160, 2)
+    pygame.draw.arc(screen, (222, 117, 86), (center_x - 75 + 30, center_y - 60, 150 - (2 * 30), 120), 20, 160, 2)
+    pygame.draw.arc(screen, (222, 117, 86), (center_x - 75 + 45, center_y - 60, 150 - (2 * 45), 120), 20, 160, 2)
+    pygame.draw.arc(screen, (222, 117, 86), (center_x - 75 + 60, center_y - 60, 150 - (2 * 60), 120), 20, 160, 2)
+    pygame.draw.rect(screen, (222, 117, 86), (center_x - 20, center_y - 80, 40, 20))
+    pygame.draw.line(screen, (222, 117, 86), (200, 20), (200, 0), 3)
+
+    # Must be the last two lines
+    # of the game loop
+    pygame.display.flip()
+    clock.tick(30)
+    #---------------------------
+
+
+pygame.quit()
